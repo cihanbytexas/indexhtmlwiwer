@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WebStudio IDE - Advanced Code Environment</title>
+    
+    <!-- Fonts & Icons -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    
+    <!-- External Libraries -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/split.js/1.6.5/split.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/FileSaver.js/2.0.5/FileSaver.min.js"></script>
+
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <!-- Top Navigation Bar -->
+    <nav class="navbar glass">
+        <div class="nav-left">
+            <div class="logo">
+                <i class="ph-fill ph-code"></i>
+                <span>WebStudio</span>
+            </div>
+            <div class="nav-menu">
+                <button class="nav-btn" id="btn-new-project"><i class="ph ph-folder-plus"></i> New</button>
+                <button class="nav-btn" id="btn-export"><i class="ph ph-download-simple"></i> Export ZIP</button>
+                <label class="nav-btn file-upload-label">
+                    <i class="ph ph-upload-simple"></i> Upload
+                    <input type="file" id="file-upload" multiple accept=".html,.css,.js,.json,image/*" style="display: none;">
+                </label>
+            </div>
+        </div>
+        <div class="nav-right">
+            <div class="status-indicator">
+                <i class="ph-fill ph-check-circle" id="save-status-icon"></i>
+                <span id="save-status-text">Saved</span>
+            </div>
+            <button class="icon-btn" id="theme-toggle" title="Toggle Theme">
+                <i class="ph ph-sun"></i>
+            </button>
+            <button class="primary-btn" id="run-btn">
+                <i class="ph-fill ph-play"></i> Run Code
+            </button>
+        </div>
+    </nav>
+
+    <!-- Main Workspace -->
+    <main class="workspace">
+        <!-- Sidebar: File Manager -->
+        <aside id="sidebar" class="sidebar panel">
+            <div class="sidebar-header">
+                <h3>EXPLORER</h3>
+                <div class="sidebar-actions">
+                    <button id="add-file-btn" title="New File"><i class="ph ph-file-plus"></i></button>
+                    <button id="add-folder-btn" title="New Folder"><i class="ph ph-folder-plus"></i></button>
+                </div>
+            </div>
+            <div class="file-tree" id="file-tree">
+                <!-- File items injected via JS -->
+            </div>
+        </aside>
+
+        <!-- Editor Area -->
+        <section id="editor-area" class="editor-area panel">
+            <div class="tabs-bar" id="tabs-bar">
+                <!-- Tabs injected via JS -->
+            </div>
+            <div class="monaco-container" id="monaco-container">
+                <div class="loading-editor">
+                    <i class="ph ph-spinner-gap ph-spin"></i> Loading Monaco Editor...
+                </div>
+            </div>
+            <!-- Bottom Terminal/Console Mockup -->
+            <div class="console-panel" id="console-panel">
+                <div class="console-header">
+                    <span><i class="ph ph-terminal"></i> Console</span>
+                    <button class="icon-btn" id="clear-console"><i class="ph ph-trash"></i></button>
+                </div>
+                <div class="console-output" id="console-output">
+                    <div class="log system">WebStudio IDE initialized. Ready.</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Live Preview Area -->
+        <section id="preview-area" class="preview-area panel">
+            <div class="preview-toolbar glass">
+                <div class="preview-title"><i class="ph ph-browser"></i> Live Preview</div>
+                <div class="device-toggles">
+                    <button class="device-btn active" data-width="100%" title="Desktop"><i class="ph ph-desktop"></i></button>
+                    <button class="device-btn" data-width="768px" title="Tablet"><i class="ph ph-tablet"></i></button>
+                    <button class="device-btn" data-width="375px" title="Mobile"><i class="ph ph-device-mobile"></i></button>
+                </div>
+            </div>
+            <div class="iframe-wrapper" id="iframe-wrapper">
+                <iframe id="live-iframe" sandbox="allow-scripts allow-modals allow-popups allow-forms allow-same-origin"></iframe>
+            </div>
+        </section>
+    </main>
+
+    <!-- Bottom Status Bar -->
+    <footer class="status-bar">
+        <div class="status-left">
+            <span><i class="ph ph-git-branch"></i> main</span>
+            <span><i class="ph ph-x-circle text-error"></i> <span id="error-count">0</span></span>
+        </div>
+        <div class="status-right">
+            <span id="current-language">HTML</span>
+            <span>UTF-8</span>
+            <span>Prettier</span>
+        </div>
+    </footer>
+
+    <!-- Toast Notification System -->
+    <div id="toast-container"></div>
+
+    <!-- Monaco Editor Loader -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/monaco-editor/0.39.0/min/vs/loader.min.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
